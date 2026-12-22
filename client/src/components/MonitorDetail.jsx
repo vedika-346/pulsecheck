@@ -49,13 +49,13 @@ export default function MonitorDetail({ id, refreshKey, onClose }) {
         </div>
         <div>
           <strong>{detail.uptimePercent ?? '–'}{detail.uptimePercent != null && '%'}</strong>
-          <span className="muted small"> uptime ({detail.totalChecks} checks, last 7 days)</span>
+          <span className="muted small"> uptime ({detail.totalChecks} {detail.totalChecks === 1 ? 'check' : 'checks'}, last 7 days)</span>
         </div>
       </div>
 
       {detail.lastError && detail.status !== 'up' && <p className="form-error">Last error: {detail.lastError}</p>}
 
-      <h3>Last {bars.length} checks</h3>
+      <h3>Last {bars.length} {bars.length === 1 ? 'check' : 'checks'}</h3>
       {bars.length === 0 ? (
         <p className="muted">No checks yet. Press “Check now” or wait for the scheduler.</p>
       ) : (
