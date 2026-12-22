@@ -1,0 +1,25 @@
+{
+  "name": "pulsecheck-server",
+  "version": "1.0.0",
+  "description": "Express + MongoDB API for the PulseCheck uptime monitor",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "expect": "^30.5.2",
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.0.0"
+  }
+}
