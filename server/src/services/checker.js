@@ -51,10 +51,8 @@ async function runCheck(monitor, ping = pingUrl) {
   const result = await ping(monitor.url);
   const { status, consecutiveFailures } = nextStatus(monitor, result.ok);
 
-  await Check.create({ monitor: monitor._id, ...result, checkedAt: new Date() });
-
-  const updated = await Monitor.findByIdAndUpdate(
-    monitor._id,
+  const updated = await Monitor.findOneAndUpdate(
+    { _id: monitor._id, url: monitor.url },
     {
       status,
       consecutiveFailures,
@@ -65,6 +63,9 @@ async function runCheck(monitor, ping = pingUrl) {
     },
     { new: true }
   );
+  if (updated) {
+    await Check.create({ monitor: monitor._id, ...result, checkedAt: new Date() });
+  }
   return { monitor: updated, result };
 }
 
